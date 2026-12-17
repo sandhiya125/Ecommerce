@@ -1,0 +1,145 @@
+
+/* Add Student Form Card */
+.form-section {
+    width: 100%;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    border: 1px solid #e8eaf3;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+    transition: 0.3s ease;
+  }
+  
+  .form-section:hover {
+    box-shadow: 0 12px 35px rgba(79, 70, 229, 0.08);
+  }
+  
+  /* Heading */
+  .form-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eef0f6;
+  }
+  
+  .form-heading h2 {
+    color: #1e293b;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  
+  .form-heading p {
+    color: #94a3b8;
+    font-size: 14px;
+  }
+  
+  /* Plus Icon */
+  .form-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    color: #4f46e5;
+    border-radius: 14px;
+    font-size: 30px;
+    font-weight: 600;
+  }
+  
+  /* Form Grid */
+  .form-section form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  
+  /* Input Group */
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  /* Labels */
+  .input-group label {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  /* Input Fields */
+  .input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    color: #334155;
+    transition: all 0.3s ease;
+  }
+  
+  .input-group input::placeholder {
+    color: #a0aec0;
+  }
+  
+  /* Input Focus */
+  .input-group input:focus {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+  }
+  
+  /* Submit Button */
+  .submit-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.15);
+  }
+  
+  .submit-btn:hover {
+    background: linear-gradient(135deg, #3730a3, #4f46e5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+  }
+  
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 650px) {
+    .form-section {
+      padding: 20px;
+    }
+  
+    .form-section form {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  
+    .form-heading h2 {
+      font-size: 20px;
+    }
+  
+    .form-icon {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  

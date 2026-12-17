@@ -1,0 +1,189 @@
+
+/* Main Table Card */
+.table-section {
+    width: 100%;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    border: 1px solid #e8eaf3;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+  }
+  
+  /* Table Heading */
+  .table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  
+  .table-heading h2 {
+    color: #1e293b;
+    font-size: 23px;
+    margin-bottom: 7px;
+  }
+  
+  .table-heading p {
+    color: #94a3b8;
+    font-size: 14px;
+  }
+  
+  /* Records Badge */
+  .student-count {
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  /* Search Box */
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0 15px;
+    margin-bottom: 25px;
+    transition: 0.3s ease;
+  }
+  
+  .search-box:focus-within {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.10);
+  }
+  
+  .search-icon {
+    color: #818cf8;
+    font-size: 25px;
+  }
+  
+  .search-box input {
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #334155;
+  }
+  
+  .search-box input::placeholder {
+    color: #a0aec0;
+  }
+  
+  /* Table Container */
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  /* Table */
+  .table-section table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+  }
+  
+  /* Table Header */
+  .table-section thead {
+    background: #f1f5f9;
+  }
+  
+  .table-section th {
+    padding: 16px 14px;
+    text-align: left;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  
+  /* Table Body */
+  .table-section td {
+    padding: 17px 14px;
+    border-bottom: 1px solid #eef0f6;
+    color: #475569;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  
+  .table-section tbody tr {
+    transition: background 0.2s ease;
+  }
+  
+  .table-section tbody tr:hover {
+    background: #f8faff;
+  }
+  
+  /* Student Name */
+  .student-name {
+    color: #1e293b !important;
+    font-weight: 600;
+  }
+  
+  /* Department Badge */
+  .department-badge {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  /* Delete Button */
+  .delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  
+  .delete-btn:hover {
+    background: #dc2626;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+  
+  /* Empty Message */
+  .empty-message {
+    text-align: center !important;
+    padding: 35px !important;
+    color: #94a3b8 !important;
+    font-size: 14px !important;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .table-section {
+      padding: 20px;
+    }
+  
+    .table-heading {
+      align-items: flex-start;
+      gap: 12px;
+    }
+  
+    .table-heading h2 {
+      font-size: 19px;
+    }
+  
+    .student-count {
+      font-size: 11px;
+    }
+  }
+  
