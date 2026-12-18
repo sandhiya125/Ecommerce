@@ -1,35 +1,70 @@
-import React,{useState} from 'react'
-import axios from 'axios'
+import React, { useState } from "react";
+import axios from "axios";
 
 const DataSharing = () => {
-    const [storage,setStorage]=useState(
-        {
-            id: sessionStorage.getItem("id")||"",
-            name: sessionStorage.getItem("name")||"",
-            price: sessionStorage.getItem("price")||"",
-        }
-    )
-    //const[name,setName]=useState(sessionStorage.getItem("name")||"")
-    const handleChange=(e)=>{
-        setStorage({...storage,[e.target.name]:e.target.value})
-        // setName(e.target.value)
-        sessionStorage.setItem(e.target.name,e.target.value)
-    }
+  const [storage, setStorage] = useState({
+    id: sessionStorage.getItem("id") || "",
+    name: sessionStorage.getItem("name") || "",
+    price: sessionStorage.getItem("price") || "",
+  });
 
-    const postData =(e)=>{
-      e.preventDefault()
-      axios.post('http://localhost:5000/addProduct',storage)
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setStorage((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    sessionStorage.setItem(name, value);
+  };
+
+  const clearData = () => {
+    sessionStorage.removeItem("id");
+    sessionStorage.removeItem("name");
+    sessionStorage.removeItem("price");
+
+    setStorage({
+      id: "",
+      name: "",
+      price: "",
+    });
+  };
+
+  const postData = async (e) => {
+    e.preventDefault();
+
+    try {
+      await axios.post("http://localhost:5000/addProduct", storage);
+      alert("Product added successfully!");
+      clearData();
+    } catch (error) {
+      console.log(error);
+      alert("Product adding failed!");
     }
+  };
+
   return (
-    <>
-      <form onSubmit={postData}>
-        Id<input name="id" onChange={handleChange} value={storage.id} /><br />
-        Name<input name="name" onChange={handleChange} value={storage.name} /><br />
-        Price<input name="price" onChange={handleChange} value={storage.price} />
-        <button type="submit">Submit</button>
-      </form>
-    </>
-  )
-}
+    <form onSubmit={postData}>
+      Id:
+      <input name="id" onChange={handleChange} value={storage.id} />
 
-export default DataSharing
+      <br />
+
+      Name:
+      <input name="name" onChange={handleChange} value={storage.name} />
+
+      <br />
+
+      Price:
+      <input name="price" onChange={handleChange} value={storage.price} />
+
+      <br />
+
+      <button type="submit">Submit</button>
+      <button type="button" onClick={clearData}>Clear</button>
+    </form>
+  );
+};
+
+export default DataSharing;
